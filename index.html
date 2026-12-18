@@ -17,5 +17,10 @@ a{display:block;width:min(80vw,320px);padding:18px;border-radius:14px;background
 <body>
 <img src="apple-touch-icon.png" alt="">
 <a href="https://script.google.com/macros/s/AKfycbx1GVuvGBxyLvLnCC0Gp5OyJwwmMKCM5sGNtEVDXUXOeEQsqziCRqGsaME7l-RXSMvm/exec">タスクを開く</a>
+<script>
+// 開いたらすぐタスクの画面へ。アイコンを付け直す時は URL の末尾に ?add を付けると、飛ばずに止まる
+if (location.search === '?add') history.replaceState(null, '', location.pathname);
+else location.replace(document.querySelector('a').href);
+</script>
 </body>
 </html>
